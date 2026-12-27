@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 20261221-1 （公開中の版を確認するための目印） -->
+<!-- build: 20261227-1 （公開中の版を確認するための目印） -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -812,6 +812,13 @@ var HOMEWORK = {
         'ライト':       { longMin: 90, easy: 3, easyMin: 20, strength: 2 },
         'スタンダード': { longMin: 90, easy: 3, easyMin: 30, strength: 2 },
         'チャレンジ':   { longMin: 90, easy: 3, easyMin: 40, strength: 2 }
+      } },
+    { label: '12/28〜', range: '12/28（月）〜1/3（日）', theme: '短く走って疲れを抜く週', published: '2026-12-27', img: 'images/homework/week15.jpg',
+      start: '2026-12-28', end: '2027-01-03',
+      targets: {
+        'ライト':       { longMin: 0, easy: 3, easyMin: 20, strength: 2 },
+        'スタンダード': { longMin: 0, easy: 3, easyMin: 30, strength: 2 },
+        'チャレンジ':   { longMin: 0, easy: 3, easyMin: 40, strength: 2 }
       } }
   ],
   // 最初に配られた説明資料（レベルの選び方・守るルール）。全3ページ
@@ -856,7 +863,7 @@ function hwProgress(level, records, strengthCount, week){
 }
 function hwProgressText(pg){
   if(!pg) return '';
-  return 'ロング' + (pg.long.done ? ' ✓' : ' ' + pg.long.val + '/' + pg.long.goal + '分')
+  return 'ロング' + (pg.long.goal === 0 ? ' お休み' : pg.long.done ? ' ✓' : ' ' + pg.long.val + '/' + pg.long.goal + '分')
     + '　ゆっくり ' + (pg.easy.done ? '✓' : pg.easy.val + '/' + pg.easy.goal)
     + '　補強 ' + (pg.strength.done ? '✓' : pg.strength.val + '/' + pg.strength.goal);
 }
@@ -1655,7 +1662,7 @@ async function renderInputTab(){
     var wk = currentHwWeek();
     var tg = (wk && wk.targets && state.user.level) ? wk.targets[state.user.level] : null;
     var hint = !tg ? ''
-      : menu === 'long' ? '今週のロング走の目安：'+tg.longMin+'分'
+      : menu === 'long' ? (tg.longMin ? '今週のロング走の目安：'+tg.longMin+'分' : '今週はロング走はお休みです（個別に案内された人だけ実施）')
       : menu === 'easy' ? '今週のゆっくりランの目安：'+tg.easyMin+'分×'+tg.easy+'回'
       : menu === 'strength' ? '今週の補強の目安：'+tg.strength+'回（各10分）'
       : '';
